@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:MediaBrowser.ViewModels"
+        x:Class="MediaBrowser.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Width="800" Height="600" Title="Media Browser">
+
+  <DockPanel Margin="10">
+
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Spacing="10">
+      <Button x:Name="ImportButton" Content="Import Folder" Width="120"/>
+      <Button x:Name="ToggleViewButton" Content="Toggle View" Width="120"/>
+    </StackPanel>
+
+    <Grid>
+      <ScrollViewer x:Name="GalleryScroll" IsVisible="True">
+        <WrapPanel x:Name="GalleryPanel" />
+      </ScrollViewer>
+
+      <TreeView x:Name="FolderTree" IsVisible="False" ItemsSource="{Binding Folders}">
+        <TreeView.DataTemplates>
+
+          <!-- Folders -->
+          <TreeDataTemplate ItemsSource="{Binding Files}" x:DataType="vm:FolderViewModel">
+            <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+          </TreeDataTemplate>
+
+          <!-- Files -->
+          <TreeDataTemplate x:DataType="vm:FileViewModel">
+            <TextBlock Text="{Binding Name}" Margin="20,0,0,0"/>
+          </TreeDataTemplate>
+
+        </TreeView.DataTemplates>
+      </TreeView>
+    </Grid>
+  </DockPanel>
+</Window>

@@ -1,0 +1,36 @@
+# .NET build output
+bin/
+obj/
+out/
+Debug/
+Release/
+
+# Avalonia designer cache
+*.axaml.cs.designer.*
+
+# Visual Studio specific files
+.vs/
+*.user
+*.suo
+
+# JetBrains Rider / IntelliJ IDEs
+.idea/
+*.iml
+
+# macOS Finder files
+.DS_Store
+
+# Windows thumbnail cache
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# NuGet packages (don't commit them, restore via dotnet restore)
+*.nupkg
+*.snupkg
+packages/
+
+# User-specific settings
+*.DotSettings.user
